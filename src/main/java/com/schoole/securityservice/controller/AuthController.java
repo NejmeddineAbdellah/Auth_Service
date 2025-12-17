@@ -6,9 +6,7 @@ import com.schoole.securityservice.dto.TokenPair;
 import com.schoole.securityservice.service.AuthService;
 import com.schoole.securityservice.service.TokenBlacklistService;
 import jakarta.servlet.http.HttpServletRequest;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import lombok.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -24,7 +22,7 @@ public class AuthController {
     private final TokenBlacklistService tokenBlacklistService;
 
     @PostMapping("/signup")
-    public ResponseEntity<?> regiserUser(@Valid @RequestBody RegisterRequest request){
+    public ResponseEntity<?> regiserUser(@RequestBody RegisterRequest request){
 
         authService.registerUser(request);
         return ResponseEntity.ok("User Registred Successfully");
@@ -33,7 +31,7 @@ public class AuthController {
 
 
     @PostMapping("/login")
-    public ResponseEntity<?> login(@Valid @RequestBody LoginRequest loginRequest){
+    public ResponseEntity<?> login(@RequestBody LoginRequest loginRequest){
 
         TokenPair tokenPair = authService.login(loginRequest);
         return ResponseEntity.ok(tokenPair);
