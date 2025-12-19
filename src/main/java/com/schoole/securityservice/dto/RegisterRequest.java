@@ -8,14 +8,13 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Set;
+
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class RegisterRequest {
-
-    @NotBlank(message = "Full Name is required")
-    private String fullName;
 
     @NotBlank(message = "Username is required")
     private String username;
@@ -24,6 +23,14 @@ public class RegisterRequest {
     @NotBlank(message = "Password is required")
     private String password;
 
+    private String nom;
+    private String prenom;
+    private String matricule;
+    private String niveau;
+    private String dateNaissance;
+    private String profession;
+    private String phone;
+    private Set<Long> enfantsIds;
+    private String poste;
     private Role role;
-
 }

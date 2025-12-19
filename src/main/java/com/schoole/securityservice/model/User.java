@@ -6,19 +6,20 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Data
+
+
+
+
 @Entity
+@Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "application_user")
+@Table(name = "app_users")
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long id;
-
-    @Column(name = "full_name")
-    private String fullName;
 
     @Column(nullable = false)
     private String username;
@@ -29,10 +30,10 @@ public class User {
     @Enumerated(EnumType.STRING)
     private Role role;
 
-    public User(String fullName, String username, String password, Role role)  {
-        this.fullName = fullName;
+    public User(String username, String password, Role role)  {
         this.username = username;
         this.password = password;
         this.role = role;
     }
 }
+
